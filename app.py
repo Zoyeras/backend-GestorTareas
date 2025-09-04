@@ -11,15 +11,17 @@ from sqlalchemy.pool import NullPool
 from werkzeug.security import check_password_hash, generate_password_hash
 
 basedir = os.path.abspath(os.path.dirname(__file__))
-frontend_dir = os.path.abspath(os.path.join(basedir, "..", "frontend", "dist"))
-print("Basedir:", basedir)
-print("Frontend dir:", frontend_dir)
 
-app = Flask(
-    __name__,
-    static_folder=frontend_dir,
-    static_url_path="",
-)
+# frontend_dir = os.path.abspath(os.path.join(basedir, "..", "frontend", "dist"))
+
+#app = Flask(
+#    __name__,
+#    static_folder=frontend_dir,
+#    static_url_path="",
+#)
+
+app = Flask(__name__)
+
 app.config["JWT_SECRET_KEY"] = "Marinero1234"
 app.config["JWT_IDENTITY_CLAIM"] = "identity"
 app.config["JWT_ALGORITHM"] = "HS256"
@@ -37,7 +39,10 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 }
 CORS(
     app,
-    origins=["http://localhost:5173"],
+    origins=[
+        "http://localhost:5173",  # para pruebas locales
+        "https://gestor-tareas-ochre.vercel.app"  # tu frontend en Vercel
+    ],
     supports_credentials=True,
     methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
